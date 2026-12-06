@@ -1,0 +1,852 @@
+{
+ "description": "Loop and overlap check cases (SPEC.md section 5). Each case is two stations seen at the same moment: TXT keys as received, plus name (the instance name) and link (false when the station was relayed; true when left out). expect is what station a finds about station b; from b's side the answer is the same with stays_on swapped. result: clear, rf-overlap, paging-clash, loop-relayed (warn only) or loop. For a loop: stays_on (a or b), decided_by (the tie-break step, 1 to 6) and other: what the station that loses does: rf held, heldmodes, or warns (a repeater, by default).",
+ "cases": [
+  {
+   "name": "The car comes home: joined first wins",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "10800",
+    "joined": "45",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 3,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "Different Colour Codes: RF overlap",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "dca6320c88e1",
+    "dmrcc": "2"
+   },
+   "expect": {
+    "result": "rf-overlap"
+   }
+  },
+  {
+   "name": "No mode in common: RF overlap",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "G4XYZ Car YSF",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "G4XYZ",
+    "modes": "ysf",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "dca6320d0001"
+   },
+   "expect": {
+    "result": "rf-overlap"
+   }
+  },
+  {
+   "name": "Unknown Colour Code counts as the same",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "45",
+    "mac": "dca6320c88e1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 3,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "25 kHz apart: clear",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438825000",
+    "tx": "438825000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "clear"
+   }
+  },
+  {
+   "name": "12.5 kHz apart: clear (overlap means less than 12.5 kHz)",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438812500",
+    "tx": "438812500",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "clear"
+   }
+  },
+  {
+   "name": "5 kHz apart: loop",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438805000",
+    "tx": "438805000",
+    "up": "3600",
+    "joined": "45",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 3,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "Other station off: clear",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "off",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "clear"
+   }
+  },
+  {
+   "name": "Other station already held: clear",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "held",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1",
+    "heldby": "MW0MWZ/b827eb12a4f0"
+   },
+   "expect": {
+    "result": "clear"
+   }
+  },
+  {
+   "name": "A repeater wins over a hotspot that joined earlier",
+   "a": {
+    "name": "GB3XX Repeater",
+    "txtvers": "1",
+    "role": "repeater",
+    "call": "GB3XX",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "430875000",
+    "tx": "438475000",
+    "up": "60",
+    "joined": "60",
+    "mac": "dca6320b51c7",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "M0ABC Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "M0ABC",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "430875000",
+    "tx": "430875000",
+    "up": "86400",
+    "joined": "86400",
+    "mac": "b827eb000001",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 1,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "Two repeaters: the loser warns and stays on",
+   "a": {
+    "name": "GB3XX Repeater",
+    "txtvers": "1",
+    "role": "repeater",
+    "call": "GB3XX",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "430875000",
+    "tx": "438475000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "dca6320b51c7",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "GB3YY Repeater",
+    "txtvers": "1",
+    "role": "repeater",
+    "call": "GB3YY",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438475000",
+    "tx": "430875000",
+    "up": "3600",
+    "joined": "60",
+    "mac": "dca6320b51c8",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 3,
+    "other": {
+     "warns": true
+    }
+   }
+  },
+  {
+   "name": "On the air wins over starting, before joined",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "30",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "starting",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "7200",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 2,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "Joined within 10 s: started first wins",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "500",
+    "joined": "100",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "5000",
+    "joined": "95",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "b",
+    "decided_by": 4,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "Joined and started within 10 s: highest MAC wins",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "500",
+    "joined": "100",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "505",
+    "joined": "95",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "b",
+    "decided_by": 5,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "No MAC on one side: highest instance name wins",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "500",
+    "joined": "100",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "505",
+    "joined": "95",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 6,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "Gives way on DMR only, keeps System Fusion",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "M0ABC Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "M0ABC",
+    "modes": "dmr,ysf",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "30",
+    "mac": "dca6320d1e22",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 3,
+    "other": {
+     "heldmodes": [
+      "dmr"
+     ]
+    }
+   }
+  },
+  {
+   "name": "A station already holding DMR overlaps only in System Fusion",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1"
+   },
+   "b": {
+    "name": "M0ABC Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "M0ABC",
+    "modes": "dmr,ysf",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "30",
+    "mac": "dca6320d1e22",
+    "dmrcc": "1",
+    "heldmodes": "dmr",
+    "heldby": "MW0MWZ/b827eb12a4f0"
+   },
+   "expect": {
+    "result": "rf-overlap"
+   }
+  },
+  {
+   "name": "Relayed station: a warning, not a hold",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1",
+    "link": false
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "45",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1",
+    "link": false
+   },
+   "expect": {
+    "result": "loop-relayed"
+   }
+  },
+  {
+   "name": "Two pagers on one frequency: paging clash",
+   "a": {
+    "name": "MW0MWZ Pager",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "pocsag",
+    "rf": "on",
+    "rx": "439987500",
+    "tx": "439987500",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0"
+   },
+   "b": {
+    "name": "G4XYZ Pager",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "G4XYZ",
+    "modes": "pocsag",
+    "rf": "on",
+    "rx": "439987500",
+    "tx": "439987500",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb3399c1"
+   },
+   "expect": {
+    "result": "paging-clash"
+   }
+  },
+  {
+   "name": "Paging transmitter on another station's receiver: RF overlap",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr,pocsag",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1",
+    "pocsagtx": "439987500"
+   },
+   "b": {
+    "name": "G4XYZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "G4XYZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "439987500",
+    "tx": "439987500",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb3399c1",
+    "dmrcc": "1"
+   },
+   "expect": {
+    "result": "rf-overlap"
+   }
+  },
+  {
+   "name": "NXDN RAN 0 hears every RAN",
+   "a": {
+    "name": "A NXDN",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "M0AAA",
+    "modes": "nxdn",
+    "rf": "on",
+    "rx": "439500000",
+    "tx": "439500000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb000001",
+    "nxdnran": "0"
+   },
+   "b": {
+    "name": "B NXDN",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "M0BBB",
+    "modes": "nxdn",
+    "rf": "on",
+    "rx": "439500000",
+    "tx": "439500000",
+    "up": "3600",
+    "joined": "45",
+    "mac": "b827eb000002",
+    "nxdnran": "5"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 3,
+    "other": {
+     "rf": "held"
+    }
+   }
+  },
+  {
+   "name": "P25 different NACs: RF overlap",
+   "a": {
+    "name": "A P25",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "M0AAA",
+    "modes": "p25",
+    "rf": "on",
+    "rx": "439500000",
+    "tx": "439500000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb000001",
+    "p25nac": "293"
+   },
+   "b": {
+    "name": "B P25",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "M0BBB",
+    "modes": "p25",
+    "rf": "on",
+    "rx": "439500000",
+    "tx": "439500000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb000002",
+    "p25nac": "294"
+   },
+   "expect": {
+    "result": "rf-overlap"
+   }
+  },
+  {
+   "name": "DMR timeslots do not separate stations",
+   "a": {
+    "name": "MW0MWZ Shack DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "3600",
+    "mac": "b827eb12a4f0",
+    "dmrcc": "1",
+    "dmrts": "2"
+   },
+   "b": {
+    "name": "MW0MWZ Car DMR",
+    "txtvers": "1",
+    "role": "hotspot",
+    "call": "MW0MWZ",
+    "modes": "dmr",
+    "rf": "on",
+    "rx": "438800000",
+    "tx": "438800000",
+    "up": "3600",
+    "joined": "45",
+    "mac": "dca6320c88e1",
+    "dmrcc": "1",
+    "dmrts": "1"
+   },
+   "expect": {
+    "result": "loop",
+    "stays_on": "a",
+    "decided_by": 3,
+    "other": {
+     "rf": "held"
+    }
+   }
+  }
+ ]
+}

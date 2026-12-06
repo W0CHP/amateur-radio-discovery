@@ -45,5 +45,5 @@ Anyone on the network can publish anything, so check what you read:
 ## Things to know
 
 - **The same station can appear more than once,** once per network interface (Wi-Fi and Ethernet, IPv4 and IPv6). It is one station: match on the instance name.
-- **A record says nothing about distance.** mDNS gateways can relay records from other networks, so treat every station as possibly within RF range.
+- **A record says nothing about distance.** mDNS gateways and VPNs can relay records from other networks. A station whose address is on your own network is on the link; one that is not was relayed, and may be far away. Show both, but act only on stations on the link ([the loop check](loop-check.md)).
 - **Records change.** Watch for updates rather than reading once: `rf` goes from `starting` to `on`, and to `held`, `off` or `fault` when the radio stops, as the station's radio does. A `held` station names, in `heldby`, the station it gave way to.

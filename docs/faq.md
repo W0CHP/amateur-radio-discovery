@@ -18,7 +18,7 @@ No. The whole record is in the advertisement. If you do have an API, you can poi
 
 ### Will it work across different networks or VPNs?
 
-mDNS stays on the local network by design. mDNS gateways and reflectors can carry it further, and the record still works there, because everything is in the record itself.
+mDNS stays on the local network by design. mDNS gateways and reflectors can carry it further, and the record still works there, because everything is in the record itself. Stations heard that way are shown, and a loop with one is a warning: only a station on the same link can make another give way.
 
 ### Can I add my own keys?
 
